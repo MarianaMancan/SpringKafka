@@ -39,6 +39,13 @@ O Kafka está configurado com localhost:29092 para acesso externo via Docker.
 
 Este comando consome todas as mensagens desde o início do tópico mensagem.
 
+📌 Tópicos, falhas e retentativas
+
+- Tópico: `mensagem`, criado em `KafkaTopicConfig`.
+- Produtor: envia mensagens de teste ao iniciar a aplicação e recebe novas mensagens via `POST /api/v1/messages`, com o corpo `{"message": "..."}`.
+- Consumidor: `KafkaListeners`, no grupo `groupId`, imprime cada mensagem no console.
+- Falhas e retentativas: o projeto não define uma política própria; vale o comportamento padrão do Spring Kafka. Não há dead-letter topic configurado.
+
 🛠 Tecnologias usadas
 
 Docker
